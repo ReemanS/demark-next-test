@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Demark Next.js Example
 
-## Getting Started
+A simple blog implementation using the demark markdown parser in Next.js.
 
-First, run the development server:
+## How it works
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### File Structure
+
+- `public/blogs/` -> markdown blog files
+- `src/app/page.tsx` -> homepage that lists all blogs
+- `src/app/blog/[slug]/` -> dynamic route for individual blog posts
+
+### Homepage (`/`)
+
+- Reads all `.md` files from `public/blogs/`
+- Parses frontmatter to get blog metadata (title, date, author, tags)
+- Displays a list of blog posts with links
+
+### Individual blogs page (`/blog/[slug]`)
+
+- Takes the slug from the URL (e.g., `/blog/blog_01`)
+- Loads the corresponding markdown file (`blog_01.md`)
+- Parses both frontmatter and content
+- Displays the full blog post with formatted HTML
+
+### Blog Files
+
+Place your markdown files in `public/blogs/` with frontmatter:
+
+```markdown
+---
+title: "My Blog Post"
+date: "2025-01-01"
+author: "Author Name"
+tags: ["tag1", "tag2"]
+featured: true
+---
+
+# Your content here
+
+Regular markdown content...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Usage
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Add markdown files to `public/blogs/`
+2. Run `npm run dev`
+3. Visit `http://localhost:3000` to see the blog list
+4. Click on any blog to read the full post
