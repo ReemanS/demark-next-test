@@ -1,6 +1,6 @@
 # Demark Next.js Example
 
-A simple blog implementation using the demark markdown parser in Next.js.
+A simple blog implementation using my [demark](https://github.com/ReemanS/demark) markdown parser in Next.js.
 
 ## How it works
 
